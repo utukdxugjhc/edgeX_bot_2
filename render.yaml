@@ -1,0 +1,25 @@
+# Exported from Render on 2025-11-20T09:19:00Z
+version: "1"
+services:
+- type: worker
+  name: EdgeX-bot-2
+  runtime: docker
+  repo: https://github.com/aifona12345-lab/EdgeX_bot_2
+  plan: starter
+  envVars:
+  - key: MIRROR_POLL_SEC
+    sync: false
+  - key: MIRROR_NOTIONAL_TRIGGER_USD
+    sync: false
+  - key: REF_STARK_PRIVATE_KEY
+    sync: false
+  - key: REF_ACCOUNT_ID
+    sync: false
+  - key: EDGEX_STARK_PRIVATE_KEY
+    sync: false
+  - key: EDGEX_ACCOUNT_ID
+    sync: false
+  region: singapore
+  dockerContext: .
+  dockerfilePath: ./Dockerfile
+  autoDeployTrigger: "off"
